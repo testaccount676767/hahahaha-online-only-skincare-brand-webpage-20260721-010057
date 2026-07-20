@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wee Keat - Clean Skincare for Modern Women</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #D4547E;
+            --secondary: #F5A8C0;
+            --dark: #2D1B2E;
+            --light: #FFF9FB;
+            --accent: #6C9A8B;
+            --text: #3D3D3D;
+            --border: #E8D5E0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #4a2f50 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--secondary), #FFB6D9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #4a2f50 50%, var(--primary) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,182,217,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-30px) translateX(20px); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            animation: slideInDown 0.8s ease-out;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            animation: slideInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        .tagline {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--dark);
+            box-shadow: 0 8px 20px rgba(212, 84, 126, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 84, 126, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark);
+        }
+        
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            color: var(--primary);
+            text-align: center;
+            font-weight: 500;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 84, 126, 0.2);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--light), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-type {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.8rem;
+        }
+        
+        .product-desc {
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .product-features li {
+            color: var(--accent);
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .product-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .product-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+        
+        .personas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .persona-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+        }
+        
+        .persona-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 30px rgba(212, 84, 126, 0.15);
+        }
+        
+        .persona-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .persona-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .persona-title {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .persona-desc {
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .persona-needs {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .persona-needs strong {
+            color: var(--primary);
+        }
+        
+        .value-props {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .prop-card {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .prop-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .prop-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+        }
+        
+        .prop-desc {
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .testimonials {
+            background: linear-gradient(135deg, var(--light), white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+        
+        .registration-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #C23B63 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+        
+        .registration-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .registration-section p {
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            opacity: 0.95;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+        }
+        
+        .form-button {
+            background: white;
+            color: var(--primary);
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .form-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .status-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            text-align: center;
+            min-height: 0;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .status-message.show {
+            max-height: 100px;
+            opacity: 1;
+        }
+        
+        .status-success {
+            background: rgba(108, 154, 139, 0.2);
+            color: white;
+        }
+        
+        .status-error {
+            background: rgba(255, 100, 100, 0.2);
+            color: white;
+        }
+        
+        .update-email-section {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .update-email-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .update-email-section input {
+            width: 100% !important;
+        }
+        
+        .journey-timeline {
+            margin-top: 3rem;
+            position: relative;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2.5rem;
+            position: relative;
+            padding-left: 60px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--primary);
+        }
+        
+        .timeline-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 29px;
+            top: 30px;
+            width: 2px;
+            height: 80px;
+            background: var(--border);
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            flex: 1;
+        }
+        
+        .timeline-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-desc {
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        
+        .badge-icon {
+            font-size: 1.5rem;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--accent) 0%, #5A8B7E 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin-top: 3rem;
+        }
+        
+        .cta-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .cta-section p {
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .order-info {
+            background: var(--light);
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .order-info h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .order-info p {
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .order-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .order-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            section {
+                padding: 2rem 1rem;
+            }
+            
+            .hero {
+                padding: 2rem 1rem;
+                min-height: 60vh;
+            }
+            
+            .products-grid,
+            .personas-grid,
+            .value-props {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-item {
+                padding-left: 50px;
+            }
+            
+            .timeline-item::before {
+                left: 10px;
+                width: 24px;
+                height: 24px;
+            }
+            
+            .timeline-item::after {
+                left: 22px;
+            }
+        }
+        
+        .slideInDown {
+            animation: slideInDown 0.8s ease-out;
+        }
+        
+        .slideInUp {
+            animation: slideInUp 0.8s ease-out;
+        }
+        
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Wee Keat</div>
+        <nav>
+            <a onclick="scrollToSection('products')">Products</a>
+            <a onclick="scrollToSection('audience')">For You</a>
+            <a onclick="scrollToSection('values')">Why Us</a>
+            <a onclick="scrollToSection('register')">Join Us</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">Clean Skincare Revolution</p>
+            <h1>Dermatologist-Tested. Cruelty-Free. Results-Driven.</h1>
+            <p>Premium skincare that actually works. Crafted for the modern Singapore woman who refuses to compromise.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('products')">Shop Now</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('register')">Get Exclusive Deals</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="audience">
+        <h2 class="section-title">We Know You</h2>
+        <p class="section-subtitle">Three women. One passion: Glowing, healthy skin.</p>
+        <div class="personas-grid">
+            <div class="persona-card scroll-reveal">
+                <div class="persona-icon">✨</div>
+                <h3 class="persona-name">Influencer Ivy</h3>
+                <p class="persona-title">Content Creator | Influencer</p>
+                <p class="persona-desc">Ivy documents every skincare moment. She needs products that deliver visible results fast, photograph beautifully, and tell a compelling story.</p>
+                <div class="persona-needs">
+                    <strong>Her Needs:</strong><br>
+                    • Instagram-worthy packaging<br>
+                    • Proven, Instagrammable results<br>
+                    • Influencer partnerships & exclusive drops<br>
+                    • Behind-the-scenes brand stories
+                </div>
+            </div>
+            
+            <div class="persona-card scroll-reveal">
+                <div class="persona-icon">⏰</div>
+                <h3 class="persona-name">Busy Bianca</h3>
+                <p class="persona-title">Working Professional</p>
+                <p class="persona-desc">Bianca juggles career and life. She wants an effective, no-fuss skincare routine with multi-tasking products and reliable shipping to her door.</p>
+                <div class="persona-needs">
+                    <strong>Her Needs:</strong><br>
+                    • Quick, effective 2-3 step routines<br>
+                    • Fast, reliable online delivery<br>
+                    • Clear ingredient lists & benefits<br>
+                    • Subscription convenience options
+                </div>
+            </div>
+            
+            <div class="persona-card scroll-reveal">
+                <div class="persona-icon">🌿</div>
+                <h3 class="persona-name">Minimalist Mei</h3>
+                <p class="persona-title">Conscious Consumer</p>
+                <p class="persona-desc">Mei values simplicity, sustainability, and science. She researches deeply, buys less but better, and expects transparency on every product.</p>
+                <div class="persona-needs">
+                    <strong>Her Needs:</strong><br>
+                    • Minimal, clean ingredient lists<br>
+                    • Full product transparency & testing<br>
+                    • Eco-friendly packaging<br>
+                    • Educational content & reviews
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="values">
+        <h2 class="section-title">Our Promise</h2>
+        <p class="section-subtitle">Why women in Singapore trust Wee Keat</p>
+        <div class="value-props">
+            <div class="prop-card scroll-reveal">
+                <div class="prop-icon">🔬</div>
+                <h3 class="prop-title">Dermatologist-Tested</h3>
+                <p class="prop-desc">Every product is rigorously tested by leading dermatologists. Safe, effective, and backed by science.</p>
+            </div>
+            <div class="prop-card scroll-reveal">
+                <div class="prop-icon">✨</div>
+                <h3 class="prop-title">Visible Results</h3>
+                <p class="prop-desc">See improvements in 14 days or get your money back. We're confident in our formulations.</p>
+            </div>
+            <div class="prop-card scroll-reveal">
+                <div class="prop-icon">🌱</div>
+                <h3 class="prop-title">Clean & Pure</h3>
+                <p class="prop-desc">No parabens, sulfates, or harmful chemicals. Just effective, honest skincare.</p>
+            </div>
+            <div class="prop-card scroll-reveal">
+                <div class="prop-icon">🚚</div>
+                <h3 class="prop-title">Fast Delivery</h3>
+                <p class="prop-desc">Same-day and next-day delivery available in Singapore. Skincare on your schedule.</p>
+            </div>
+            <div class="prop-card scroll-reveal">
+                <div class="prop-icon">💚</div>
+                <h3 class="prop-title">Cruelty-Free</h3>
+                <p class="prop-desc">Never tested on animals. 100% vegan, compassionate, and ethically sourced.</p>
+            </div>
+            <div class="prop-card scroll-reveal">
+                <div class="prop-icon">🎁</div>
+                <h3 class="prop-title">VIP Rewards</h3>
+                <p class="prop-desc">Exclusive member deals, early product launches, and personalized skincare consultations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2 class="section-title">Our Best Sellers</h2>
+        <p class="section-subtitle">Loved by thousands of women across Singapore</p>
+        <div class="products-grid">
+            <div class="product-card scroll-reveal">
+                <div class="product-image">💧</div>
+                <div class="product-info">
+                    <p class="product-type">Essence</p>
+                    <h3 class="product-name">Radiance Essence</h3>
+                    <p class="product-desc">Lightweight, hydrating essence that preps skin for maximum absorption of serums and moisturizers.</p>
+                    <ul class="product-features">
+                        <li>Hyaluronic Acid + Niacinamide</li>
+                        <li>Plumps & hydrates instantly</li>
+                        <li>Dermatologist-tested</li>
+                    </ul>
+                    <p class="product-price">SGD $28</p>
+                    <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card scroll-reveal">
+                <div class="product-image">🌟</div>
+                <div class="product-info">
+                    <p class="product-type">Serum</p>
+                    <h3 class="product-name">Glow Serum</h3>
+                    <p class="product-desc">Potent vitamin C serum that brightens, evens skin tone, and fights environmental damage.</p>
+                    <ul class="product-features">
+                        <li>15% Stabilized Vitamin C</li>
+                        <li>Brightens in 7 days</li>
+                        <li>Anti-oxidant protection</li>
+                    </ul>
+                    <p class="product-price">SGD $45</p>
+                    <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card scroll-reveal">
+                <div class="product-image">🛡️</div>
+                <div class="product-info">
+                    <p class="product-type">Moisturizer</p>
+                    <h3 class="product-name">Barrier Cream</h3>
+                    <p class="product-desc">Rich, nourishing cream that strengthens skin barrier and locks in hydration for 24 hours.</p>
+                    <ul class="product-features">
+                        <li>Ceramides + Peptides</li>
+                        <li>Reduces redness instantly</li>
+                        <li>Non-comedogenic</li>
+                    </ul>
+                    <p class="product-price">SGD $52</p>
+                    <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card scroll-reveal">
+                <div class="product-image">☀️</div>
+                <div class="product-info">
+                    <p class="product-type">SPF</p>
+                    <h3 class="product-name">UV Protect SPF 50</h3>
+                    <p class="product-desc">Lightweight, invisible sunscreen with mineral and chemical filters for daily protection.</p>
+                    <ul class="product-features">
+                        <li>Broad Spectrum SPF 50+</li>
+                        <li>No white cast</li>
+                        <li>Water-resistant</li>
+                    </ul>
+                    <p class="product-price">SGD $38</p>
+                    <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card scroll-reveal">
+                <div class="product-image">🧴</div>
+                <div class="product-info">
+                    <p class="product-type">Cleanse</p>
+                    <h3 class="product-name">Gentle Cleanser</h3>
+                    <p class="product-desc">pH-balanced, soap-free cleanser that removes makeup and impurities without stripping skin.</p>
+                    <ul class="product-features">
+                        <li>Micellar technology</li>
+                        <li>Suitable for all skin types</li>
+                        <li>Non-drying formula</li>
+                    </ul>
+                    <p class="product-price">SGD $22</p>
+                    <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card scroll-reveal">
+                <div class="product-image">🎁</div>
+                <div class="product-info">
+                    <p class="product-type">Starter Kit</p>
+                    <h3 class="product-name">Glow Starter Bundle</h3>
+                    <p class="product-desc">Complete skincare set to begin your Wee Keat journey. Everything you need in one box.</p>
+                    <ul class="product-features">
+                        <li>5 full-size products</li>
+                        <li>Save 30% vs. buying separately</li>
+                        <li>Perfect for gifting</li>
+                    </ul>
+                    <p class="product-price">SGD $99</p>
+                    <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="trust-badges">
+            <div class="badge">
+                <span class="badge-icon">✓</span>
+                <span>Dermatologist-Approved</span>
+            </div>
+            <div class="badge">
+                <span class="badge-icon">🌿</span>
+                <span>100% Cruelty-Free</span>
+            </div>
+            <div class="badge">
+                <span class="badge-icon">🔒</span>
+                <span>Clean Ingredients</span>
+            </div>
+            <div class="badge">
+                <span class="badge-icon">⭐</span>
+                <span>4.9/5 Rating</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Your Skincare Journey</h2>
+        <p class="section-subtitle">From discovery to transformation—here's what happens next</p>
+        <div class="journey-timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-title">1. Discover</div>
+                    <div class="timeline-desc">Browse our curated collection. Read reviews from real women. Find your perfect product match.</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-title">2. Order</div>
+                    <div class="timeline-desc">Simple checkout. Fast delivery. You'll have your products within 24 hours in most areas.</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-title">3. Experience</div>
+                    <div class="timeline-desc">Start your routine. Follow our guides. Connect with our community on Instagram.</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-title">4. Transform</div>
+                    <div class="timeline-desc">See visible results in 2 weeks. Love your skin. Become a Wee Keat advocate.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Real Results</h2>
+        <p class="section-subtitle">From women just like you</p>
+        <div class="testimonials">
+            <div class="testimonial">
+                <div class="testimonial-text">"My skin has never looked better! The Glow Serum gave me visible results in just one week. I'm obsessed and so are my followers!"</div>
+                <div class="testimonial-author">— Rachel T., Influencer</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text">"As someone with a packed schedule, I needed simplicity. The 2-step routine fits perfectly into my mornings. Highly recommended!"</div>
+                <div class="testimonial-author">— Bianca L., Marketing Manager</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text">"Finally, a brand I trust completely. Clean ingredients, transparent labeling, and packaging that doesn't make me feel guilty. This is skincare done right."</div>
+                <div class="testimonial-author">— Mei W., Sustainability Consultant</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-section">
+        <h3>Ready to Glow?</h3>
+        <p>Join thousands of Singapore women who've transformed their skin with Wee Keat.</p>
+        <button class="btn btn-secondary" onclick="scrollToSection('register')">Get Started Now</button>
+    </div>
+
+    <section id="register">
+        <div class="registration-section">
+            <h3>Join Our Glow Community</h3>
+            <p>Get exclusive member-only deals, early access to new launches, and skincare tips delivered straight to your inbox.</p>
+            
+            <div>
+                <h4 style="text-align: left; margin-bottom: 1.5rem; font-weight: 600;">Sign Up & Get 15% Off Your First Order</h4>
+                <form onsubmit="handleRegister(event)" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: end;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="reg-name">Name</label>
+                        <input type="text" id="reg-name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" placeholder="your@email.com" required>
+                    </div>
+                    <button type="submit" class="form-button" style="grid-column: 1 / -1;">Unlock My 15% Discount</button>
+                </form>
+                <div id="register-status" class="status-message"></div>
+            </div>
+
+            <div class="update-email-section">
+                <h4>Already Registered? Update Your Email</h4>
+                <form onsubmit="handleEmailUpdate(event)" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: end;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="old-email">Current Email</label>
+                        <input type="email" id="old-email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="new-email">New Email</label>
+                        <input type="email" id="new-email" placeholder="new@email.com" required>
+                    </div>
+                    <button type="submit" class="form-button" style="grid-column: 1 / -1;">Update Email</button>
+                </form>
+                <div id="update-status" class="status-message"></div>
+            </div>
+        </div>
+
+        <div class="order-info">
+            <h4>Ready to Shop?</h4>
+            <p>Browse our full collection and place your order directly:</p>
+            <a href="https://shop.hahahaha.sg" class="order-link">Visit Wee Keat Shop →</a>
+            <p style="font-size: 0.9rem; margin-top: 1rem; opacity: 0.8;">Same-day delivery available for orders before 2 PM</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Wee Keat Skincare. Clean beauty for the modern woman.</p>
+        <p style="font-size: 0.9rem; margin-top: 1rem; opacity: 0.8;">Dermatologist-Tested | Cruelty-Free | Made for Singapore</p>
+    </footer>
+
+    <script>
+        const siteId = new URLSearchParams(window.location.search).get('id') || '';
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        async function registerUser(email, name) {
+            try {
+                const res = await fetch('https://techtravelthink.app.n8n.cloud/webhook/user-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'register',
+                        email,
+                        name,
+                        websiteId: siteId,
+                        source: window.location.href
+                    })
+                });
+                const data = await res.json();
+                return data.success ? 'Registered successfully! Check your email for your 15% discount code.' : (data.message || 'Registration failed');
+            } catch (e) {
+                return 'Network error. Please try again.';
+            }
+        }
+
+        async function updateUserEmail(oldEmail, newEmail) {
+            try {
+                const res = await fetch('https://techtravelthink.app.n8n.cloud/webhook/user-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'update',
+                        oldEmail,
+                        newEmail,
+                        websiteId: siteId
+                    })
+                });
+                const data = await res.json();
+                return data.success ? 'Email updated successfully!' : (data.message || 'Update failed');
+            } catch (e) {
+                return 'Network error. Please try again.';
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('reg-name');
+            const emailInput = document.getElementById('reg-email');
+            const statusDiv = document.getElementById('register-status');
+            
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            
+            if (!name || !email) {
+                showStatus(statusDiv, 'Please fill in all fields', 'error');
+                return;
+            }
+            
+            const message = await registerUser(email, name);
+            showStatus(statusDiv, message, message.includes('successfully') ? 'success' : 'error');
+            
+            if (message.includes('successfully')) {
+                nameInput.value = '';
+                emailInput.value = '';
+            }
+        }
+
+        async function handleEmailUpdate(e) {
+            e.preventDefault();
+            const oldEmailInput = document.getElementById('old-email');
+            const newEmailInput = document.getElementById('new-email');
+            const statusDiv = document.getElementById('update-status');
+            
+            const oldEmail = oldEmailInput.value.trim();
+            const newEmail = newEmailInput.value.trim();
+            
+            if (!oldEmail || !newEmail) {
+                showStatus(statusDiv, 'Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (oldEmail === newEmail) {
+                showStatus(statusDiv, 'New email must be different from current email', 'error');
+                return;
+            }
+            
+            const message = await updateUserEmail(oldEmail, newEmail);
+            showStatus(statusDiv, message, message.includes('successfully') ? 'success' : 'error');
+            
+            if (message.includes('successfully')) {
+                oldEmailInput.value = '';
+                newEmailInput.value = '';
+            }
+        }
+
+        function showStatus(element, message, type) {
+            element.textContent = message;
+            element.className = 'status-message show status-' + type;
+            setTimeout(() => {
+                element.classList.remove('show');
+            }, 5000);
+        }
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth active nav on scroll
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            document.querySelectorAll('section').forEach(section => {
+                const id = section.getAttribute('id');
+                if (id) {
+                    const navLink = document.querySelector(`nav a[onclick*="${id}"]`);
+                    if (navLink && scrollY >= section.offsetTop - 100 && scrollY < section.offsetTop + section.offsetHeight) {
+                        navLink.style.color = 'var(--secondary)';
+                    } else if (navLink) {
+                        navLink.style.color = 'white';
+                    }
+                }
+            });
+        });
+    </script>
+
+<!-- byteforce-lead-form-injected -->
+<script>
+(function () {
+  var BYTEFORCE_WEBSITE_ID   = "website-7215";
+  var BYTEFORCE_WEBSITE_NAME = "Wee Keat";
+  var BYTEFORCE_WEBHOOK_URL  = "https://techtravelthink.app.n8n.cloud/webhook/user-register";
+
+  function findField(form, patterns) {
+    var candidates = form.querySelectorAll('input, textarea');
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      var haystack = ((el.name || '') + ' ' + (el.id || '') + ' ' + (el.type || '') + ' ' + (el.placeholder || '')).toLowerCase();
+      for (var j = 0; j < patterns.length; j++) {
+        if (haystack.indexOf(patterns[j]) !== -1) return el;
+      }
+    }
+    return null;
+  }
+
+  function showMessage(form, text, isError) {
+    var el = form.querySelector('.byteforce-form-message');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'byteforce-form-message';
+      el.style.marginTop = '12px';
+      el.style.fontSize = '14px';
+      el.style.fontFamily = 'inherit';
+      form.appendChild(el);
+    }
+    el.textContent = text;
+    el.style.color = isError ? '#dc2626' : '#059669';
+  }
+
+  function attach(form) {
+    if (form.dataset.byteforceBound === '1') return;
+    form.dataset.byteforceBound = '1';
+
+    var submitBtn = form.querySelector('button[type="submit"], input[type="submit"]') || form.querySelector('button');
+    var submitting = false;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (submitting) return;
+
+      var emailEl = findField(form, ['email']);
+      var nameEl  = findField(form, ['name']) || form.querySelector('input[type="text"]');
+      var email   = emailEl ? emailEl.value.trim() : '';
+      var name    = nameEl ? nameEl.value.trim() : '';
+
+      if (!email) {
+        showMessage(form, 'Please enter a valid email address.', true);
+        return;
+      }
+
+      submitting = true;
+      var originalText = submitBtn ? submitBtn.textContent : null;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      fetch(BYTEFORCE_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action:      'register',
+          name:        name,
+          email:       email,
+          websiteId:   BYTEFORCE_WEBSITE_ID,
+          websiteName: BYTEFORCE_WEBSITE_NAME,
+          source:      window.location.origin,
+        }),
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Request failed');
+          return res.json().catch(function () { return {}; });
+        })
+        .then(function () {
+          showMessage(form, "Thanks! We've received your submission.", false);
+          form.reset();
+        })
+        .catch(function () {
+          showMessage(form, 'Something went wrong. Please try again.', true);
+        })
+        .finally(function () {
+          submitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }
+        });
+    });
+  }
+
+  function init() {
+    var forms = document.querySelectorAll('form');
+    for (var i = 0; i < forms.length; i++) attach(forms[i]);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
